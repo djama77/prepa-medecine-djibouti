@@ -1,8 +1,16 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prépa Médecine • Djibouti</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10364a"><link rel="manifest" href="./manifest.webmanifest"><title>Prépa Médecine • Djibouti</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#122e41;font:17px/1.5 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:20px}header b{font-size:19px}small,footer{font-size:14px;color:#496477}article,section{background:white;border-radius:20px;padding:clamp(16px,4vw,32px);margin:16px 0;border:1px solid #dfe8e9}section{background:#10364a;color:white;position:relative;overflow:hidden}section:after{content:"";position:absolute;width:175px;height:175px;border:24px double #53daba40;border-radius:50%;right:-75px;top:-95px;pointer-events:none}section small{color:#8cebd9;letter-spacing:2px;font-weight:bold}h1,h2,h3{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,41px)}h2{font-size:23px}button,select,textarea{font:inherit;border:1px solid #c6d6da;border-radius:12px;background:white;color:inherit;padding:12px;cursor:pointer;max-width:100%}button{font-weight:600}button:hover,button.on{border-color:#007969;background:#def6ee;color:#005649}button.primary{background:#006b5d;color:white;border:1px solid #006b5d}button:disabled{opacity:.5}button.opt,textarea,select{width:100%;text-align:left;margin:5px 0}textarea{cursor:text}label{display:block;margin:10px 0}progress{width:100%;accent-color:#008576}summary{cursor:pointer;color:#006959;font-weight:650}footer{margin:20px 0}a{color:#006959}.good{color:#006959}.bad{color:#a03923}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}p{margin:12px 0}button.opt{font-weight:450}#clock{font-variant-numeric:tabular-nums}input{accent-color:#006b5d}
+#account{padding:14px 18px;background:white;border-radius:16px;margin-bottom:12px}#account input{font:inherit;width:100%;margin:5px 0;padding:10px;border:1px solid #aac2c6;border-radius:10px}#account summary{overflow-wrap:anywhere}#account button{font-size:15px;margin-top:8px}#sync,#offline{display:block}button{touch-action:manipulation}article{overflow-wrap:anywhere}button.opt.on{box-shadow:inset 4px 0 #007969}
 </style>
-<main><header><b>✚ &nbsp;Prépa Médecine</b><button onclick="home()">Accueil</button></header><div id="app"></div><footer>Djibouti · Entraînements originaux et non officiels. <a href="https://www.univ.edu.dj/wp-content/uploads/2024/06/CONCOURS-VF-724x1024.jpg">Calendrier universitaire 2024</a> · Les durées et barèmes d’entraînement sont indicatifs.</footer></main>
+<main><header><b>✚ &nbsp;Prépa Médecine</b><button onclick="home()">Accueil</button></header><details id="account"><summary>Mon espace · <span id="network">Local</span></summary>
+<b id="identity"></b><small id="sync" role="status"></small><small id="offline"></small>
+<div id="login"><p>Sans compte, révisez librement. Avec un compte, retrouvez vos nouveaux scores sur vos appareils. Les erreurs restent locales.</p>
+<input id="email" aria-label="Courriel" type="email" placeholder="Courriel" autocomplete="email">
+<input id="password" aria-label="Mot de passe" type="password" autocomplete="current-password" placeholder="Mot de passe · 8 caractères minimum">
+<button class="primary" onclick="login(false)">Connexion</button> <button onclick="login(true)">Créer un compte</button></div>
+<div id="member" hidden><button onclick="syncResults()">Synchroniser</button> <button onclick="logout()">Déconnexion</button>
+<div id="records"></div><button onclick="removeOnline()">Supprimer mes scores en ligne</button></div></details><div id="app"></div><footer>Djibouti · Entraînements originaux et non officiels. <a href="https://www.univ.edu.dj/wp-content/uploads/2024/06/CONCOURS-VF-724x1024.jpg">Calendrier universitaire 2024</a> · Les durées et barèmes d’entraînement sont indicatifs.</footer></main>
 <script>
 const bank=[
  [
@@ -796,7 +804,7 @@ const written=[
 ];
 let app=document.getElementById('app'),ids=[],ans=[],i=0,timer,end,active=false,historyList=[],errors=[];
 try{[historyList,errors]=JSON.parse(localStorage.getItem('medDJ1'))||[[],[]]}catch{}
-function save(){try{localStorage.setItem('medDJ1',JSON.stringify([historyList,errors]))}catch{}}
+function save(){try{localStorage.setItem(typeof storageKey==='function'?storageKey():'medDJ1',JSON.stringify([historyList,errors]))}catch{}}
 const archivesDJ=[
  [
   2016,
@@ -1036,13 +1044,13 @@ function home(){
  <p><small>Une seule réponse par question. Correction en fin de série. Une matière seule contient 20 questions maximum.</small></p>
  <div class="row"><button class="primary" onclick="start(false)">Commencer →</button><button onclick="start(true)" ${errors.length?'':'disabled'}>Mes erreurs (${errors.length})</button></div></article>
  <article><h2>Exercices écrits</h2><p>Rédigez votre réponse puis comparez-la au corrigé.</p><div class="grid">${written.map(([m,t],j)=>`<button onclick="writeTask(${j})"><small>${m}</small><br>${t}</button>`).join('')}</div></article>
- <article><h2>Sujets et corrigés</h2><p>Consultez les explications sans lancer le chronomètre.</p><div class="grid">${['SVT','Chimie','Français'].map(m=>`<button onclick="study(this.textContent)">${m}</button>`).join('')}</div></article><article><h2>Derniers résultats</h2>${historyList.map(x=>'<p>'+x+'</p>').join('')||'Aucune série terminée.'}<p><small>Historique local si le navigateur le permet.</small></p><button onclick="resetAll()">Effacer ma progression</button></article>`;
+ <article><h2>Sujets et corrigés</h2><p>Consultez les explications sans lancer le chronomètre.</p><div class="grid">${['SVT','Chimie','Français'].map(m=>`<button onclick="study(this.textContent)">${m}</button>`).join('')}</div></article><article><h2>Derniers résultats</h2>${historyList.map(x=>'<p>'+x.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</p>').join('')||'Aucune série terminée.'}<p><small>Historique local si le navigateur le permet.</small></p><button onclick="resetAll()">Effacer ma progression locale</button></article>`;
  document.querySelector('#size').onchange=e=>{if(e.target.value==='40')document.querySelector('#mat').value='Toutes'};
  document.querySelector('#mat').onchange=e=>{let s=document.querySelector('#size');if(e.target.value!=='Toutes'&&s.value==='40')s.value='20';s.options[2].disabled=e.target.value!=='Toutes'};
  scrollTo(0,0)}
 function study(m){
 app.innerHTML='<h1>'+m+'</h1>'+bank.filter(x=>x[0]===m).map(([_,t,q,o,k,e],j)=>`<article><small>QCM ${j+1} · ${t}</small><h3>${q}</h3><ol type="A">${o.map(v=>'<li>'+v+'</li>').join('')}</ol><details><summary>Voir le corrigé</summary><p><b>${'ABCD'[k]}. ${o[k]}</b></p>${e}</details></article>`).join('')+written.map(([a,t],j)=>a===m?`<p><button onclick="writeTask(${j})">${t} · Sujet et corrigé</button></p>`:'').join('')+'<button onclick="home()">Accueil</button>';scrollTo(0,0)}
-function resetAll(){if(confirm('Effacer les résultats et les erreurs enregistrés ?')){historyList=[];errors=[];save();home()}}
+function resetAll(){if(confirm('Effacer les résultats et les erreurs enregistrés ?')){historyList=[];errors=[];save();if(typeof eraseLocal==="function")eraseLocal();home()}}
 function writeTask(j){let [m,t,q,e]=written[j];app.innerHTML=`<article><small>${m} · Autocorrection</small><h2>${t}</h2><p>${q}</p><textarea rows="7" placeholder="Votre réponse" aria-label="Votre réponse"></textarea><small id="count">0 mot</small><details><summary>Voir le corrigé indicatif</summary><p>${e}</p></details></article><button onclick="home()">Retour</button>`;document.querySelector('textarea').oninput=e=>document.querySelector('#count').textContent=(e.target.value.match(/\S+/g)||[]).length+' mots';scrollTo(0,0)}
 function start(retry){
  let m=document.querySelector('#mat').value,n=+document.querySelector('#size').value;
@@ -1053,7 +1061,128 @@ function start(retry){
 function tick(){if(!active||!end)return;let s=Math.ceil((end-Date.now())/1000);if(s<=0){finish();return}document.getElementById('clock').textContent=Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'}
 function show(){let [m,t,q,o]=bank[ids[i]];app.innerHTML=`<article><div class="row"><small>${m} / ${t}</small><b id="clock"></b></div><progress max="${ids.length}" value="${i+1}"></progress><small>Question ${i+1} sur ${ids.length}</small><h2>${q}</h2>${o.map((v,k)=>`<button class="opt ${ans[i]===k?'on':''}" aria-pressed="${ans[i]===k}" onclick="ans[i]=${k};show()">${'ABCD'[k]}. &nbsp;${v}</button>`).join('')}<p class="row"><button ${i?'':'disabled'} onclick="i--;show()">Précédente</button><button class="primary" onclick="${i+1<ids.length?'i++;show()':'submitSeries()'}">${i+1<ids.length?'Suivante':'Terminer'}</button></p><small>${ans.filter(v=>v>=0).length} réponse(s) enregistrée(s) pour cette série</small></article>`;tick();scrollTo(0,0)}
 function submitSeries(){let missing=ans.filter(x=>x<0).length;if(!missing||confirm(missing+' sans réponse. Terminer ?'))finish()}
-function finish(){if(!active)return;active=false;clearInterval(timer);let score=0,review=ids.map((id,j)=>{let [m,t,q,o,k,e]=bank[id],ok=ans[j]===k;errors=errors.filter(x=>x!==id);if(ok)score++;else errors.push(id);return `<article><small>${m} / ${t}</small><h3>${j+1}. ${q}</h3><b class="${ok?'good':'bad'}">${ok?'Correct':'Votre réponse • '+(o[ans[j]]||'Sans réponse')}</b><p>Solution • ${o[k]}</p>${e}</article>`}).join('');
- let note=(20*score/ids.length).toLocaleString('fr',{maximumFractionDigits:2});historyList.unshift(new Date().toLocaleDateString('fr')+' · '+[...new Set(ids.map(id=>bank[id][0]))].join(' / ')+' · '+score+'/'+ids.length+' · '+note+'/20');historyList=historyList.slice(0,10);save();app.innerHTML=`<section><small>VOTRE NOTE</small><h1>${note} / 20</h1>${score} bonnes réponses sur ${ids.length}</section><button onclick="home()">Retour à l’accueil</button>${review}`;scrollTo(0,0)}
+function finish(){if(!active)return;active=false;clearInterval(timer);let score=0,review=ids.map((id,j)=>{let [m,t,q,o,k,e]=bank[id],ok=ans[j]===k;errors=errors.filter(x=>x!==id);if(ok)score++;else errors.push(id);return `<article><small>${m} / ${t}</small><h3>${j+1}. ${q}</h3><b class="${ok?'good':'bad'}">${ok?'Correct':'Votre réponse • '+(o[ans[j]]||'Sans réponse')}</b><p>Solution • ${o[k]}</p>${e}<p><button onclick="explain(this,${id},${ans[j]})">Explication IA · en ligne</button><span role="status" style="display:block"></span></p></article>`}).join('');
+ let note=(20*score/ids.length).toLocaleString('fr',{maximumFractionDigits:2});historyList.unshift(new Date().toLocaleDateString('fr')+' · '+[...new Set(ids.map(id=>bank[id][0]))].join(' / ')+' · '+score+'/'+ids.length+' · '+note+'/20');historyList=historyList.slice(0,10);save();if(typeof recordAttempt==="function")recordAttempt(score,ids);app.innerHTML=`<section><small>VOTRE NOTE</small><h1>${note} / 20</h1>${score} bonnes réponses sur ${ids.length}</section><button onclick="home()">Retour à l’accueil</button>${review}`;scrollTo(0,0)}
+if(typeof window!=='undefined'){
+const endpoint='https://iwcyzrjydyohbpuajgnw.supabase.co', publicKey='sb_publishable_IDCxb9Rpz0dvMiAaSHUq0g_FmcmyHax';
+const byId=id=>document.getElementById(id);
+let session=null,db=null,busy=false;
+try{session=JSON.parse(sessionStorage.getItem('prep-session'))}catch{}
+const profile=()=>session?.user.id||'guest';
+const storageKey=()=>session?'prep:'+profile():'medDJ1';
+function loadProfile(){
+ historyList=[];errors=[];
+ try{
+ const [h,e]=JSON.parse(localStorage.getItem(storageKey()));
+ historyList=h.filter(x=>typeof x==='string').slice(0,10);
+ errors=e.filter(x=>Number.isInteger(x)&&bank[x]);
+ }catch{}
+}
+async function request(path,data,auth=session,method=data?'POST':'GET'){
+ const headers={apikey:publicKey,'Content-Type':'application/json'};
+ if(auth)headers.Authorization='Bearer '+auth.access_token;
+ const res=await fetch(endpoint+path,{method,headers,body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(14000)});
+ if(!res.ok){
+ if(res.status===409&&path==='/rest/v1/attempts')return;
+ throw Error(res.status===401?'Reconnectez-vous pour synchroniser.':res.status===429?'Trop de tentatives. Réessayez plus tard.':'Action impossible. Vérifiez vos identifiants et la confirmation du courriel.');
+ }
+ const txt=await res.text();return txt?JSON.parse(txt):null;
+}
+function statusLine(message){byId('sync').textContent=message}
+function renderAccount(){
+ byId('identity').textContent=session?session.user.email:'Mode invité';
+ byId('login').hidden=!!session;byId('member').hidden=!session;
+ byId('records').replaceChildren();statusLine(session?'Synchronisation à la connexion':'Résultats sur cet appareil');
+}
+async function login(create){
+ if(active)return statusLine('Terminez la série avant de changer de compte.');
+ const email=byId('email').value.trim(),password=byId('password').value;
+ if(!email||password.length<8)return statusLine('Adresse et mot de passe de 8 caractères minimum requis.');
+ statusLine('Connexion en cours…');
+ try{
+ const data=await request(create?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password},null);
+ byId('password').value='';
+ if(!data.access_token)return statusLine('Confirmez votre adresse par courriel puis revenez ici pour vous connecter.');
+ if(active)return statusLine('Terminez la série puis reconnectez-vous.');
+ sessionStorage.setItem('prep-session',JSON.stringify(data));location.reload();
+ }catch(e){statusLine(navigator.onLine?e.message:'Connexion Internet nécessaire.')}
+}
+function logout(){
+ if(active)return statusLine('Terminez la série avant de quitter votre compte.');
+ sessionStorage.removeItem('prep-session');location.reload()
+}
+function cacheReady(){
+ return new Promise((ok,fail)=>{
+ const req=indexedDB.open('prep-dj-v2',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('results',{keyPath:'id'});
+ req.onerror=()=>fail(req.error);req.onsuccess=()=>{db=req.result;ok()}
+ })
+}
+function local(method,arg){
+ return new Promise((ok,fail)=>{
+ const tx=db.transaction('results','readwrite'),st=tx.objectStore('results');
+ const req=method==='getAll'?st.getAll():st[method](arg);
+ tx.oncomplete=()=>ok(req.result);tx.onabort=()=>fail(tx.error);
+ })
+}
+async function recordAttempt(score,list){
+ try{
+ const subjects=new Set(list.map(j=>bank[j][0]));
+ const row={id:crypto.randomUUID(),owner:profile(),subject:subjects.size===1?[...subjects][0]:'Mixte',score,total:list.length,taken:new Date().toISOString()};
+ await ready;if(!db)throw Error();
+ await local('put',row);await syncResults();
+ }catch{statusLine('Sauvegarde détaillée indisponible sur cet appareil.')}
+}
+let again=false;
+async function syncResults(){
+ if(!db)return;
+ if(busy){again=true;return}
+ busy=true;
+ try{
+ const rows=(await local('getAll')).filter(x=>x.owner===profile());
+ if(!session){statusLine('Invité · '+rows.length+' série(s) locale(s) depuis la mise à jour');return}
+ if(!navigator.onLine){statusLine('Hors ligne · '+rows.length+' en attente');return}
+ if(session.expires_at<Date.now()/1000+60){
+ const next=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token},null);
+ if(next.user.id!==profile())throw Error('Compte différent');
+ session=next;sessionStorage.setItem('prep-session',JSON.stringify(next))
+ }
+ for(const row of rows){await request('/rest/v1/attempts',row);await local('delete',row.id)}
+ const result=await request('/rest/v1/attempts?select=taken,subject,score,total&order=taken.desc&limit=10');
+ byId('records').replaceChildren(...result.map(x=>{const p=document.createElement('p');p.textContent=new Date(x.taken).toLocaleDateString('fr')+' · '+x.subject+' · '+x.score+'/'+x.total;return p}));
+ statusLine('Synchronisé · 10 derniers résultats du compte au maximum');
+ }catch{statusLine('Synchronisation en attente. Vérifiez Internet ou reconnectez-vous.')}
+ finally{busy=false;if(again){again=false;syncResults()}}
+}
+async function eraseLocal(){
+ await ready;if(db)for(const r of await local('getAll'))if(r.owner===profile())await local('delete',r.id);
+ syncResults()
+}
+async function removeOnline(){
+ if(!session||busy||active||!confirm('Supprimer tous les scores de ce compte sur le serveur et les séries locales de cet appareil ?'))return;
+ try{await request('/rest/v1/attempts?owner=eq.'+profile(),null,session,'DELETE');historyList=[];errors=[];save();await eraseLocal();home()}catch{statusLine('Suppression impossible. Reconnectez-vous.')}
+}
+async function explain(button,id,choice){
+ const out=button.nextElementSibling;
+ if(!session){out.textContent='Connectez-vous via Mon espace pour demander une explication.';return}
+ button.disabled=true;out.textContent='Analyse…';
+ try{
+ const r=await fetch('/api/tutor',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({id,choice})});
+ const data=await r.json();out.textContent=data.text||'Le tuteur est indisponible.';
+ }catch{out.textContent='Tuteur inaccessible. Le corrigé reste disponible.'}finally{button.disabled=false}
+}
+const ready=cacheReady().catch(()=>statusLine('Stockage détaillé indisponible.'));
+function network(){
+ byId('network').textContent=navigator.onLine?'En ligne':'Hors connexion';
+ ready.then(syncResults)
+}
+loadProfile();renderAccount();network();
+addEventListener('online',network);addEventListener('offline',network);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>byId('offline').textContent='Révisions disponibles hors connexion').catch(()=>byId('offline').textContent='Cache hors ligne indisponible')
+}
+
+Object.assign(window,{login,logout,removeOnline,explain,syncResults,storageKey,recordAttempt,eraseLocal});
+}
 home()
 </script></html>

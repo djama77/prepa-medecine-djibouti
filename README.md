@@ -1,5 +1,9 @@
 # Prépa Médecine Djibouti
 
+## Version en ligne et hors connexion
+
+[Audit et configuration](AUDIT.md) · Ouvrir **Mon espace** pour créer un compte ou synchroniser ses notes. Les exercices restent accessibles en invité. Les PDF externes ne sont pas mis en cache.
+
 ## Annales du concours d’entrée en médecine
 
 Dans [l’application](index.html), choisir **Voir les annales** puis ouvrir le sujet et déplier les commentaires par numéro. [Télécharger le HTML autonome](https://raw.githubusercontent.com/djama77/prepa-medecine-djibouti/main/index.html).
@@ -27,7 +31,7 @@ Application autonome de préparation au concours d’entrée en première année
 
 ## Démarrer
 
-Télécharger index.html puis l’ouvrir dans un navigateur sur ordinateur ou téléphone. Sur Android, utiliser le gestionnaire de fichiers et choisir un navigateur autorisant JavaScript. Le fichier fonctionne hors ligne. Seuls les liens vers les sources nécessitent Internet.
+Télécharger index.html puis l’ouvrir dans un navigateur sur ordinateur ou téléphone. Sur Android, utiliser le gestionnaire de fichiers et choisir un navigateur autorisant JavaScript. Le fichier fonctionne hors ligne. Les sources externes, les comptes et le tuteur nécessitent Internet.
 
 ## Parcours conseillé
 
@@ -53,4 +57,3 @@ Pour référencer une annale, consigner la source, la date, la matière, la sess
 ## Développement
 
 Le fichier index.html contient le style, les données et le code. Dans bank, une entrée contient dans l’ordre la matière, le thème, la question, quatre propositions, l’indice de la solution à partir de zéro et l’explication. Les exercices ouverts figurent dans written. Pour vérifier la logique, lancer `node test.cjs` avec Node.js 18 ou ultérieur. Les tests simulent le navigateur et ne contrôlent pas le rendu visuel.
-

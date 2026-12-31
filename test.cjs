@@ -33,3 +33,11 @@ for(const m of ['SVT','Chimie','Français']){
  if(typeof exportSubject==='function')exportSubject(m,items,tasks)
 }
 `,{assert,el,document:{querySelector:el,getElementById:el},scrollTo(){},clearInterval(){},exportSubject:global.exportSubject});
+const tutor=require('./api/tutor.js');
+const fake={setHeader(){},status(s){this.s=s;return this},json(obj){return this.s}};
+(async()=>{
+ assert.equal(await tutor({method:'GET'},fake),405);
+ assert.equal(await tutor({method:'POST',body:{id:99,choice:0}},fake),400);
+ assert.equal(await tutor({method:'POST',headers:{},body:{id:1,choice:0}},fake),401);
+ console.log('OK : contrôles de la route du tuteur');
+})().catch(err=>{console.error(err);process.exitCode=1});
