@@ -797,11 +797,240 @@ const written=[
 let app=document.getElementById('app'),ids=[],ans=[],i=0,timer,end,active=false,historyList=[],errors=[];
 try{[historyList,errors]=JSON.parse(localStorage.getItem('medDJ1'))||[[],[]]}catch{}
 function save(){try{localStorage.setItem('medDJ1',JSON.stringify([historyList,errors]))}catch{}}
+const archivesDJ=[
+ [
+  2016,
+  "SVT",
+  "https://www.scribd.com/document/765156663/QCM-DU-CONCOURS-DE-MEDECINE",
+  "",
+  "Attribution à Djibouti non confirmée. La copie indique la session et la faculté sans préciser le pays.",
+  [
+   "Le désoxyribose est un sucre à cinq carbones.",
+   "La FSH agit notamment sur les cellules de Sertoli.",
+   "La LH est une gonadotrophine hypophysaire.",
+   "La testostérone maintient les canaux de Wolff.",
+   "⚠ Aucune option satisfaisante. Les follicules sécrètent déjà de l’œstradiol avant l’ovulation.",
+   "Les innovations s’accumulent au fil de l’évolution.",
+   "Le pH et la température modulent la catalyse.",
+   "Des allèles distincts peuvent créer des différences observables.",
+   "Les protéines résultent de l’expression de gènes.",
+   "La synapse assure la communication avec une autre cellule, parfois musculaire.",
+   "La duplication suivie de divergence explique des familles de gènes.",
+   "Le type 2 associe facteurs génétiques et environnementaux.",
+   "Une non-disjonction méiotique peut donner un gamète déséquilibré.",
+   "Le Golgi modifie et trie les protéines en transit.",
+   "Le classement proposé englobe contraception et contragestion.",
+   "Le type 1 est caractérisé par un déficit en insuline lié aux cellules bêta.",
+   "La phagocytose englobe puis dégrade des particules. Des anticorps peuvent la faciliter.",
+   "Des électrodes sur le nerf enregistrent les variations électriques.",
+   "Un rétrocontrôle positif de l’œstradiol précède le pic de LH.",
+   "Une mutation peut modifier un caractère observable.",
+   "Les échanges entre chromatides non sœurs recombinent les allèles.",
+   "La codominance permet l’expression des deux allèles.",
+   "Les lymphocytes T auxiliaires sécrètent des interleukines.",
+   "Les cellules mémoire accélèrent la réponse au second contact.",
+   "La fixation spécifique anticorps-antigène forme un complexe immun.",
+   "La réponse adaptative cible spécifiquement un antigène.",
+   "La méiose produit des combinaisons variées par brassage.",
+   "Le rôle déterminant de SRY explique certains phénotypes testiculaires XX.",
+   "La neutralisation peut bloquer l’entrée d’un agent dans une cellule.",
+   "La sérologie peut repérer les anticorps dirigés contre le VIH.",
+   "À un locus autosomique diploïde, on indique les deux allèles.",
+   "⚠ Le soutien du corps jaune dépend notamment de la LH puis de l’hCG en cas de grossesse. Formulation simplifiée.",
+   "Le sida désigne un stade avancé de l’infection par le VIH.",
+   "La méiose associe recombinaison et répartition indépendante des chromosomes.",
+   "La chute des hormones ovariennes entraîne la desquamation de l’endomètre.",
+   "L’hétérozygote possède deux allèles différents. En dominance complète, le caractère dominant apparaît.",
+   "Un dérèglement de l’axe hormonal peut perturber l’ovulation.",
+   "Une première exposition peut induire des cellules mémoire B et T.",
+   "La réplication de l’ADN a lieu en phase S.",
+   "Les expositions passées différencient les répertoires immunitaires."
+  ]
+ ],
+ [
+  2016,
+  "Chimie",
+  "https://drive.google.com/file/d/1tEcJjEmyOCGE39QIVhcuNbemsQH88jrk/view?usp=drive_link",
+  "https://fr.scribd.com/document/742682917/Concours-Chimie-FM-2016-2017",
+  "Commentaires fondés sur la copie texte. Vérifier les figures sur le PDF.",
+  [
+   "Mendeleïev a publié sa classification en 1869.",
+   "Kohlrausch relie conductivité et concentrations ioniques.",
+   "À température ambiante, 2,6 est inférieur au pH neutre.",
+   "⚠ Une conductimétrie nécessite un protocole adapté pour distinguer les chlorures des autres ions.",
+   "Le catalyseur accélère la réaction sans modifier la constante d’équilibre.",
+   "Le tableau moderne suit le numéro atomique croissant.",
+   "Ces métaux appartiennent aux alcalins.",
+   "Les halogènes occupent le groupe 17, avant les gaz nobles.",
+   "Une période est une ligne horizontale.",
+   "Principe de sécurité scolaire : l’acide est ajouté à l’eau.",
+   "Une mole contient environ 6,022 × 10²³ entités.",
+   "On exprime couramment M en g/mol.",
+   "La concentration molaire est n/V avec V en litres.",
+   "Avec la masse molaire fournie, 3,5/35,5 ≈ 0,099 mol.",
+   "18 mL d’eau représentent environ 18 g, soit une mole.",
+   "Calcul formel : M = 74 g/mol, donc 20/74 ≈ 0,27 mol/L. Solubilité à vérifier.",
+   "Les ions H⁺ consommés indiquent un milieu acide.",
+   "Le permanganate capte des électrons et se réduit.",
+   "La combustion au brûleur est rapide par rapport à la corrosion.",
+   "Un facteur cinétique modifie la vitesse de réaction.",
+   "Au temps de demi-réaction, x = xf/2 si x initial est nul.",
+   "Le spectrophotomètre mesure l’absorbance.",
+   "La vitesse dépend de la fréquence des collisions efficaces.",
+   "L’éthanoate résulte de la perte d’un proton par l’acide éthanoïque.",
+   "En solution diluée, pH ≈ −log₁₀ de la valeur de [H₃O⁺] en mol/L.",
+   "Deux molécules d’eau donnent H₃O⁺ et OH⁻.",
+   "Un acide de Brønsted cède un proton.",
+   "⚠ Transcription incohérente. Pour NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, Q ≈ [NH₄⁺][OH⁻]/[NH₃] en unités standard.",
+   "La constante d’équilibre et les quantités initiales déterminent l’état final.",
+   "Une pile débite grâce à une réaction spontanée.",
+   "L’oxydant accepte des électrons.",
+   "RMN signifie résonance magnétique nucléaire.",
+   "Bloch et Purcell ont développé la RMN de la matière condensée.",
+   "IRM signifie imagerie par résonance magnétique.",
+   "⚠ Spectre nécessaire. Repérer les ppm en RMN, les cm⁻¹ en infrarouge.",
+   "La structure en multiplets traduit les couplages entre noyaux.",
+   "La saponification d’un triglycéride fournit glycérol et sels d’acides gras.",
+   "⚠ CₙH₂ₙ convient aux monoalcènes acycliques et aux cycloalcanes saturés à un cycle.",
+   "Le comptage des atomes du paracétamol donne C₈H₉NO₂.",
+   "Deux fonctions principales, phénol et amide."
+  ]
+ ],
+ [
+  2017,
+  "Chimie",
+  "https://drive.google.com/file/d/12br4BN3106-VUOlZB-npifKUcDS3cfyf/view?usp=drive_link",
+  "https://fr.scribd.com/document/1056199767/Concours-Chimie-FM-2017-2018",
+  "Commentaires fondés sur la copie texte. Vérifier les figures sur le PDF.",
+  [
+   "Lavoisier est associé à la conservation de la masse.",
+   "Le diamètre atomique est de l’ordre de 10⁻¹⁰ m.",
+   "Le noyau contient les nucléons, protons et neutrons.",
+   "7 − 4 = 3 protons, donc 3 électrons dans l’atome neutre.",
+   "La première colonne contient les alcalins, sauf l’hydrogène.",
+   "Le dioxygène représente environ 21 % du volume de l’air sec.",
+   "La pipette jaugée est calibrée pour délivrer un volume précis.",
+   "Un catalyseur accélère la transformation en ouvrant une autre voie réactionnelle.",
+   "Le spectrophotomètre mesure l’absorbance.",
+   "Un corps pur moléculaire contient une seule espèce moléculaire.",
+   "Une mole correspond à environ 6,02 × 10²³ molécules.",
+   "Principe de sécurité scolaire : l’acide est ajouté à l’eau.",
+   "Une masse divisée par un volume s’exprime en kg/m³ dans le SI.",
+   "Une combustion incomplète peut produire du CO.",
+   "La conductance se mesure en siemens.",
+   "⚠ Les données ioniques sont absentes du texte consulté. Appliquer C = σ/(λNa⁺ + λCl⁻) avec des unités cohérentes.",
+   "La quantité de matière vaut n = m/M.",
+   "À l’équilibre, les deux réactions inverses ont même vitesse.",
+   "Pour une solution diluée, A = εℓC.",
+   "Avec CaSO₄ tel qu’écrit, M = 136 g/mol et 20/136 ≈ 0,147 mol/L, proche de D. Calcul théorique hors solubilité.",
+   "Le fer perd des électrons et le manganèse en gagne, donc oxydoréduction.",
+   "La température et la concentration des réactifs influencent la vitesse.",
+   "Le taux final vaut xf/xmax.",
+   "Une valeur de pKa plus faible indique un acide plus fort.",
+   "Le solide pur est omis. Q = a(Ba²⁺) × a(Cl⁻)².",
+   "Une dilution au centième donne 1/100 = 0,01 mol/L.",
+   "Avec h = 10⁻²·⁸, Ka ≈ h²/(0,01 − h) ≈ 3 × 10⁻⁴.",
+   "Autoprotolyse de l’eau, avec Ke ≈ 10⁻¹⁴ à 25 °C.",
+   "Un dosage détermine une quantité ou une concentration.",
+   "Pour un titrage direct, la réaction doit être rapide, quantitative et sélective.",
+   "Après équivalence le titrant est en excès, l’espèce titrée est épuisée.",
+   "L’équivalence se situe au voisinage du point d’inflexion du saut de pH.",
+   "L’estérification classique associe acide carboxylique et alcool.",
+   "Le groupe éthyle est lié à l’oxygène de (CH₃)₂CH–COO–CH₂CH₃.",
+   "Une structure chirale ne se superpose pas à son reflet.",
+   "L’adrénaline possède notamment une fonction alcool et une amine.",
+   "⚠ Distinguer acide carboxylique, amine secondaire et deux liaisons aryle–chlore selon la convention de comptage.",
+   "⚠ Figure nécessaire. Vérifier l’unité portée sur l’axe horizontal.",
+   "La RMN étudie les noyaux ayant un spin non nul en champ magnétique.",
+   "L’intégrale est proportionnelle au nombre de protons associés."
+  ]
+ ],
+ [
+  2018,
+  "Chimie",
+  "https://drive.google.com/file/d/1gfvt4qKOWMkOcFMiA3z9xqtsXp6CIPR6/view?usp=drive_link",
+  "https://fr.scribd.com/document/742682922/Sujet-Concours-FM-Chimie-2018-2019-FM-UD",
+  "Commentaires fondés sur la copie texte. Vérifier les figures sur le PDF.",
+  [
+   "Volta a présenté sa pile en 1800.",
+   "Mendeleïev est la référence pour la classification de 1869.",
+   "Les éléments suivent le nombre croissant de protons.",
+   "Le modèle radiatif simplifié donne environ −18 °C.",
+   "L’air sec contient environ 78 % de diazote et 21 % de dioxygène.",
+   "⚠ Parmi les choix, les industries sont une source importante. Le classement dépend du lieu et du polluant.",
+   "Une dimension atomique typique vaut 0,1 nm.",
+   "Les protons et neutrons composent le noyau.",
+   "Un proton est environ 1 836 fois plus massif qu’un électron.",
+   "Le nombre de masse additionne protons et neutrons.",
+   "La masse des électrons est négligeable devant celle du noyau.",
+   "Z = 17 et A = 17 + 18 = 35, soit ³⁵₁₇Cl.",
+   "13 protons et 27 − 13 = 14 neutrons.",
+   "Mg²⁺ possède 12 protons, donc 24 − 12 = 12 neutrons.",
+   "La charge −3 indique trois électrons supplémentaires.",
+   "À demi-réaction, la moitié de l’avancement final est atteinte si x initial est nul.",
+   "Le facteur de dilution est 2/0,4 = 5.",
+   "Un pH-mètre étalonné donne une mesure précise.",
+   "xmax = 3/100,5 ≈ 0,0299 mol.",
+   "⚠ Avec le pH imposé, xf ≈ 0,25 × 10⁻²·⁷ ≈ 4,99 × 10⁻⁴ mol. Cette donnée contredit la dissociation attendue de l’acide fort précédent.",
+   "m = ρV = 1 × 0,250 kg = 250 g.",
+   "V initial = 100/5 = 20 mL.",
+   "m = CVM = 0,03 × 0,25 × 180 = 1,35 g.",
+   "N = 2,5 × 6,022 × 10²³ = 1,5055 × 10²⁴ molécules.",
+   "Les couples sont Na⁺/Na et H₂O/H₂.",
+   "[OH⁻] ≈ 10⁻¹⁴/10⁻⁵·¹ ≈ 1,26 × 10⁻⁹ mol/L.",
+   "À pH 11 supérieur à 9,2, NH₃ prédomine selon le pH imposé.",
+   "En conductimétrie, prendre l’intersection des portions linéaires.",
+   "Le virage persistant de l’indicateur adapté repère la fin du titrage.",
+   "Avant équivalence, les ions OH⁻ versés sont limitants.",
+   "⚠ Courbe manquante. Projeter A = 0,30 sur la droite puis lire C en abscisse.",
+   "Une pile en fonctionnement évolue spontanément.",
+   "L’hydrolyse acide d’un ester fournit un alcool et un acide carboxylique.",
+   "⚠ La structure attendue est CH₃COOCH₂CH₂CH(CH₃)₂. Vérifier les choix sur le scan.",
+   "⚠ Structure manquante. Identifier séparément la partie issue de l’acide et le substituant de l’oxygène.",
+   "⚠ Sur la figure, distinguer notamment phénol, acide carboxylique, amine, amides et thioéther. Vérifier la convention retenue.",
+   "350 nm relève de l’ultraviolet.",
+   "Les bandes infrarouges aident à reconnaître les groupes fonctionnels.",
+   "En RMN, le déplacement chimique en ppm est porté en abscisse.",
+   "Trois voisins équivalents donnent 3 + 1 = 4 raies au premier ordre."
+  ]
+ ],
+ [
+  2019,
+  "Chimie",
+  "https://drive.google.com/file/d/11jVNzs5Uc50d9c9wf0nYQvc_q2mzkU7q/view?usp=drive_link",
+  "",
+  "Classé 2019–2020 par les deux répertoires. Le fichier est intitulé « 2020 ».",
+  []
+ ],
+ [
+  2015,
+  "Chimie",
+  "https://drive.google.com/file/d/1RHgIE4aJSFUFytW9HxM4z00BD27maXAw/view?usp=drive_link",
+  "",
+  "Titre du fichier vérifié, contenu non consulté.",
+  []
+ ]
+];
+function numeroDJ(j,n){
+ return j!==3||n<19?n:n<23?['19a','19b','20a','20b'][n-19]:n-2
+}
+function annalesDJ(m='Toutes'){
+ app.innerHTML=`<section><small>CONCOURS • DJIBOUTI</small><h1>Annales et corrections</h1>5 références de chimie · 1 piste en SVT</section>
+ <article><label>Filtrer par matière <select onchange="annalesDJ(this.value)">${['Toutes','Chimie','SVT','Français'].map(v=>'<option '+(m===v?'selected':'')+'>'+v+'</option>').join('')}</select></label>
+ <p>Les sujets externes nécessitent Internet et parfois un compte. Les notes de correction sont consultables hors ligne. Elles sont proposées à titre pédagogique, sans validation du jury. ⚠ indique une réserve.</p>
+ <small>Sessions 2020–2021 à 2026–2027 : aucun sujet authentifié dans cette sélection. Aucun sujet de français retrouvé. Les exercices de l’accueil sont originaux.</small>
+ <p><button onclick="study(''+(this.dataset.m))" data-m="${m==='Toutes'?'SVT':m}">Entraînement · ${m==='Toutes'?'SVT':m}</button></p></article>`+
+ archivesDJ.map(([y,mat,url,alt,note,notes],j)=>({y,mat,url,alt,note,notes,j})).filter(r=>m==='Toutes'||r.mat===m).sort((a,b)=>b.y-a.y).map(({y,mat,url,alt,note,notes,j})=>`
+ <article><small>${y} – ${y+1}</small><h2>${mat}</h2><p>${note}</p>
+ <div class="row"><a href="${url}" target="_blank" rel="noopener noreferrer">Ouvrir le sujet ↗</a>${alt?'<a target="_blank" rel="noopener noreferrer" href="'+alt+'">Copie texte ↗</a>':''}</div>
+ ${notes.length?'<h3>Correction commentée · 40 repères</h3>'+notes.map((v,i)=>'<details><summary style="cursor:pointer;padding:9px;border-top:1px solid #dfe8e9">Question '+numeroDJ(j,i+1)+(v.startsWith('⚠')?' · à vérifier':'')+'</summary><p>'+v+'</p></details>').join(''):'<p>Corrigé indisponible.</p>'}</article>`).join('')+'<button onclick="home()">Retour à l’accueil</button>';
+ scrollTo(0,0)
+}
 function home(){
  if(active&&!confirm('Quitter la série sans la noter ?'))return;
  active=false;clearInterval(timer);
  app.innerHTML=`<section><small>DJIBOUTI  /  CONCOURS D’ENTRÉE</small><h1>Préparez votre entrée<br>en médecine</h1>60 QCM expliqués · 6 exercices écrits</section>
- <article><h2>Composer une série</h2><label>Matière<select id="mat"><option>Toutes</option><option>SVT</option><option>Chimie</option><option>Français</option></select></label>
+ <article><div class="row"><div><h2>Annales du concours</h2><small>Chimie et SVT · 160 notes de correction</small></div><button class="primary" onclick="annalesDJ()">Voir les annales →</button></div></article>\n <article><h2>Composer une série</h2><label>Matière<select id="mat"><option>Toutes</option><option>SVT</option><option>Chimie</option><option>Français</option></select></label>
  <label>Longueur<select id="size"><option value="10">10 questions</option><option value="20">20 questions</option><option value="40">40 questions en série mixte</option><option value="60">Toutes les questions disponibles</option></select></label>
  <label><input id="timed" type="checkbox"> Chronomètre · 3 minutes par question</label>
  <p><small>Une seule réponse par question. Correction en fin de série. Une matière seule contient 20 questions maximum.</small></p>
