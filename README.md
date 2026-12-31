@@ -1,5 +1,22 @@
 # Prépa Médecine Djibouti
 
+## Annales du concours d’entrée en médecine
+
+Dans [l’application](index.html), choisir **Voir les annales** puis ouvrir le sujet et déplier les commentaires par numéro. [Télécharger le HTML autonome](https://raw.githubusercontent.com/djama77/prepa-medecine-djibouti/main/index.html).
+
+| Session | Matière | Source externe | Aide hors ligne |
+|---|---|---|---|
+| 2019–2020 | Chimie | [Sujet](https://drive.google.com/file/d/11jVNzs5Uc50d9c9wf0nYQvc_q2mzkU7q/view?usp=drive_link)  | Aucune |
+| 2018–2019 | Chimie | [Sujet](https://drive.google.com/file/d/1gfvt4qKOWMkOcFMiA3z9xqtsXp6CIPR6/view?usp=drive_link) · [Texte](https://fr.scribd.com/document/742682922/Sujet-Concours-FM-Chimie-2018-2019-FM-UD) | 40 notes |
+| 2017–2018 | Chimie | [Sujet](https://drive.google.com/file/d/12br4BN3106-VUOlZB-npifKUcDS3cfyf/view?usp=drive_link) · [Texte](https://fr.scribd.com/document/1056199767/Concours-Chimie-FM-2017-2018) | 40 notes |
+| 2016–2017 | SVT (pays à confirmer) | [Sujet](https://www.scribd.com/document/765156663/QCM-DU-CONCOURS-DE-MEDECINE)  | 40 notes |
+| 2016–2017 | Chimie | [Sujet](https://drive.google.com/file/d/1tEcJjEmyOCGE39QIVhcuNbemsQH88jrk/view?usp=drive_link) · [Texte](https://fr.scribd.com/document/742682917/Concours-Chimie-FM-2016-2017) | 40 notes |
+| 2015–2016 | Chimie | [Sujet](https://drive.google.com/file/d/1RHgIE4aJSFUFytW9HxM4z00BD27maXAw/view?usp=drive_link)  | Aucune |
+
+Les [références Futur Bachelier](https://sites.google.com/view/futurbachelier/concours/medecine) et [Goodbac](https://sites.google.com/view/goodbac/concours) renvoient aux mêmes cinq fichiers de chimie. Le dernier est intitulé « 2020 ». L’accès peut demander un compte. Les sujets restent hébergés chez leurs diffuseurs. Les commentaires originaux sont des propositions non officielles, parfois limitées à une méthode lorsque le graphique manque ou que les choix sont ambigus. Les numéros suivent les copies texte. Pour 2018–2019, 19 et 20 ont chacun deux parties.
+
+Aucune épreuve de français ni aucun sujet des sessions débutant de 2020 à 2026 n’a pu être authentifié pour cette édition. La copie SVT ne précise pas le pays. Les liens ne constituent pas une certification par l’Université.
+
 ## Accès direct aux sujets corrigés
 
 [SVT](SVT.md) · [Chimie](Chimie.md) · [Français](Francais.md)
@@ -37,6 +54,3 @@ Pour référencer une annale, consigner la source, la date, la matière, la sess
 
 Le fichier index.html contient le style, les données et le code. Dans bank, une entrée contient dans l’ordre la matière, le thème, la question, quatre propositions, l’indice de la solution à partir de zéro et l’explication. Les exercices ouverts figurent dans written. Pour vérifier la logique, lancer `node test.cjs` avec Node.js 18 ou ultérieur. Les tests simulent le navigateur et ne contrôlent pas le rendu visuel.
 
-## Dépôt GitHub
-
-Après extraction, déposer index.html, README.md et test.cjs à la racine du dépôt. Le fichier HTML seul suffit pour utiliser l’application.
