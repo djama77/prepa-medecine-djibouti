@@ -3,6 +3,11 @@ const code=fs.readFileSync(__dirname+'/index.html','utf8').split('<script>')[1].
 let elements={},store={};
 function el(id){return elements[id]??={}}
 vm.runInNewContext(code+`
+assert(!archivesDJ[5][3]);annalesDJ();assert.equal(archivesDJ.length,6);assert.equal(app.innerHTML.match(/<details>/g).length,160);
+assert.equal(numeroDJ(3,19),'19a');assert.equal(numeroDJ(3,22),'20b');assert.equal(numeroDJ(3,40),38);
+annalesDJ('Chimie');assert.equal(app.innerHTML.match(/<details>/g).length,120);
+annalesDJ('SVT');assert.equal(app.innerHTML.match(/<details>/g).length,40);
+annalesDJ('Français');assert(!app.innerHTML.includes('<details>'));home();
 assert.equal(bank.length,60);
 assert.equal(new Set(bank.map(x=>x[2])).size,60);
 for(let [m,t,q,o,k,e] of bank){assert.equal(new Set(o).size,4);assert(o[k]&&q&&t&&e)}
