@@ -1,0 +1,830 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prépa Médecine • Djibouti</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#122e41;font:17px/1.5 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:20px}header b{font-size:19px}small,footer{font-size:14px;color:#496477}article,section{background:white;border-radius:20px;padding:clamp(16px,4vw,32px);margin:16px 0;border:1px solid #dfe8e9}section{background:#10364a;color:white;position:relative;overflow:hidden}section:after{content:"";position:absolute;width:175px;height:175px;border:24px double #53daba40;border-radius:50%;right:-75px;top:-95px;pointer-events:none}section small{color:#8cebd9;letter-spacing:2px;font-weight:bold}h1,h2,h3{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,41px)}h2{font-size:23px}button,select,textarea{font:inherit;border:1px solid #c6d6da;border-radius:12px;background:white;color:inherit;padding:12px;cursor:pointer;max-width:100%}button{font-weight:600}button:hover,button.on{border-color:#007969;background:#def6ee;color:#005649}button.primary{background:#006b5d;color:white;border:1px solid #006b5d}button:disabled{opacity:.5}button.opt,textarea,select{width:100%;text-align:left;margin:5px 0}textarea{cursor:text}label{display:block;margin:10px 0}progress{width:100%;accent-color:#008576}summary{cursor:pointer;color:#006959;font-weight:650}footer{margin:20px 0}a{color:#006959}.good{color:#006959}.bad{color:#a03923}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}p{margin:12px 0}button.opt{font-weight:450}#clock{font-variant-numeric:tabular-nums}input{accent-color:#006b5d}
+</style>
+<main><header><b>✚ &nbsp;Prépa Médecine</b><button onclick="home()">Accueil</button></header><div id="app"></div><footer>Djibouti · Entraînements originaux et non officiels. <a href="https://www.univ.edu.dj/wp-content/uploads/2024/06/CONCOURS-VF-724x1024.jpg">Calendrier universitaire 2024</a> · Les durées et barèmes d’entraînement sont indicatifs.</footer></main>
+<script>
+const bank=[
+ [
+  "SVT",
+  "Génétique",
+  "Deux parents Aa ont un enfant. Quelle est la probabilité du génotype aa ?",
+  [
+   "75 %",
+   "50 %",
+   "0 %",
+   "25 %"
+  ],
+  3,
+  "Chaque parent transmet a avec une probabilité de 1/2. Le produit vaut 1/4."
+ ],
+ [
+  "SVT",
+  "Génétique",
+  "Quel brin complète 5′-ATGC-3′ dans l’ADN ?",
+  [
+   "3′-TACG-5′",
+   "3′-ATGC-5′",
+   "3′-UACG-5′",
+   "3′-CGTA-5′"
+  ],
+  0,
+  "Les deux brins sont antiparallèles. A s’apparie avec T et G avec C."
+ ],
+ [
+  "SVT",
+  "Génétique",
+  "Une molécule d’ADN double brin contient 30 % de A. Quelle part représente G ?",
+  [
+   "20 %",
+   "40 %",
+   "30 %",
+   "10 %"
+  ],
+  0,
+  "A et T occupent ensemble 60 %. Les 40 % restants se répartissent également entre G et C."
+ ],
+ [
+  "SVT",
+  "Division",
+  "Une cellule à 2n = 8 termine une méiose normale. Combien de chromosomes par cellule fille ?",
+  [
+   "2",
+   "4",
+   "16",
+   "8"
+  ],
+  1,
+  "La méiose réduit de moitié le nombre de chromosomes."
+ ],
+ [
+  "SVT",
+  "Division",
+  "Quand les chromosomes homologues se séparent-ils pendant la méiose ?",
+  [
+   "Anaphase II",
+   "Anaphase I",
+   "Métaphase II",
+   "Prophase I"
+  ],
+  1,
+  "La première division sépare les homologues. La seconde sépare les chromatides sœurs."
+ ],
+ [
+  "SVT",
+  "Génétique",
+  "Quel événement favorise le brassage intrachromosomique ?",
+  [
+   "La cytocinèse",
+   "Un échange entre chromatides non sœurs de chromosomes homologues",
+   "La duplication d’un centrosome",
+   "La traduction"
+  ],
+  1,
+  "Le crossing-over en prophase I peut recombiner les allèles liés."
+ ],
+ [
+  "SVT",
+  "Cellule",
+  "Quel organite est le siège principal de la respiration aérobie chez les cellules animales ?",
+  [
+   "Golgi",
+   "Noyau",
+   "Lysosome",
+   "Mitochondrie"
+  ],
+  3,
+  "Le cycle de Krebs et la chaîne respiratoire se déroulent dans la mitochondrie."
+ ],
+ [
+  "SVT",
+  "Cellule",
+  "Quelle structure traduit l’ARN messager ?",
+  [
+   "Nucléole",
+   "Ribosome",
+   "Centrosome",
+   "Vacuole"
+  ],
+  1,
+  "Le ribosome lit les codons et assemble les acides aminés."
+ ],
+ [
+  "SVT",
+  "Immunité",
+  "Quelles cellules sécrètent de grandes quantités d’anticorps ?",
+  [
+   "Hématies",
+   "Plasmocytes",
+   "Plaquettes",
+   "Neurones"
+  ],
+  1,
+  "Les lymphocytes B activés peuvent se différencier en plasmocytes."
+ ],
+ [
+  "SVT",
+  "Immunité",
+  "Quel phénomène caractérise la réponse secondaire au même antigène ?",
+  [
+   "Une disparition de la mémoire",
+   "Une réponse généralement plus rapide",
+   "Une absence systématique d’anticorps",
+   "Une perte de spécificité"
+  ],
+  1,
+  "Les cellules mémoires répondent plus vite lors d’une nouvelle exposition."
+ ],
+ [
+  "SVT",
+  "Physiologie",
+  "Après une hausse de glycémie, quelle hormone favorise le stockage du glucose ?",
+  [
+   "Adrénaline",
+   "Insuline",
+   "Cortisol",
+   "Glucagon"
+  ],
+  1,
+  "L’insuline favorise notamment la synthèse du glycogène."
+ ],
+ [
+  "SVT",
+  "Physiologie",
+  "Quel vaisseau conduit le sang du ventricule droit aux poumons ?",
+  [
+   "Aorte",
+   "Artère pulmonaire",
+   "Veine cave",
+   "Veine pulmonaire"
+  ],
+  1,
+  "La petite circulation part du ventricule droit et revient à l’oreillette gauche."
+ ],
+ [
+  "SVT",
+  "Neurobiologie",
+  "À une synapse chimique, que libère le neurone présynaptique ?",
+  [
+   "Un anticorps",
+   "Un chromosome",
+   "Un neurotransmetteur",
+   "Un globule rouge"
+  ],
+  2,
+  "Des vésicules libèrent le messager dans la fente synaptique."
+ ],
+ [
+  "SVT",
+  "Neurobiologie",
+  "Un influx parcourt 1,2 m en 20 ms. Quelle est sa vitesse moyenne ?",
+  [
+   "24 m/s",
+   "60 m/s",
+   "600 m/s",
+   "6 m/s"
+  ],
+  1,
+  "20 ms correspondent à 0,020 s. La vitesse vaut 1,2 / 0,020."
+ ],
+ [
+  "SVT",
+  "Reproduction",
+  "Quel événement hormonal déclenche habituellement l’ovulation ?",
+  [
+   "Pic de mélatonine",
+   "Pic de LH",
+   "Chute de LH seule",
+   "Baisse de FSH seule"
+  ],
+  1,
+  "Le pic de LH précède la libération de l’ovocyte."
+ ],
+ [
+  "SVT",
+  "Reproduction",
+  "Où se fait normalement la nidation ?",
+  [
+   "Dans l’ovaire",
+   "Dans le col utérin",
+   "Dans le vagin",
+   "Dans l’endomètre"
+  ],
+  3,
+  "Le blastocyste s’implante dans la muqueuse utérine."
+ ],
+ [
+  "SVT",
+  "Écologie",
+  "Quel organisme est un producteur primaire ?",
+  [
+   "Un champignon décomposeur",
+   "Une algue verte photosynthétique",
+   "Un herbivore",
+   "Un poisson carnivore"
+  ],
+  1,
+  "L’algue fabrique de la matière organique à partir de carbone minéral."
+ ],
+ [
+  "SVT",
+  "Évolution",
+  "Une fréquence allélique passe de 0,20 à 0,35. Quelle est sa hausse relative ?",
+  [
+   "35 %",
+   "15 %",
+   "75 %",
+   "175 %"
+  ],
+  2,
+  "La variation relative est (0,35 − 0,20) / 0,20."
+ ],
+ [
+  "SVT",
+  "Géologie",
+  "Que se passe-t-il au niveau d’une dorsale océanique active ?",
+  [
+   "Arrêt du magmatisme",
+   "Subduction systématique",
+   "Collision continentale",
+   "Formation de lithosphère océanique"
+  ],
+  3,
+  "Les plaques divergent et du magma contribue à former une nouvelle croûte océanique."
+ ],
+ [
+  "SVT",
+  "Géologie",
+  "Dans une série sédimentaire non renversée, quelle couche est généralement la plus ancienne ?",
+  [
+   "La plus claire",
+   "La couche inférieure",
+   "Celle du milieu",
+   "La couche supérieure"
+  ],
+  1,
+  "Selon le principe de superposition, les premiers dépôts se trouvent en bas."
+ ],
+ [
+  "Chimie",
+  "Quantités",
+  "Combien de moles dans 9 g d’eau de masse molaire 18 g/mol ?",
+  [
+   "0,05 mol",
+   "2 mol",
+   "162 mol",
+   "0,50 mol"
+  ],
+  3,
+  "n = m / M = 9 / 18."
+ ],
+ [
+  "Chimie",
+  "Quantités",
+  "Combien d’entités dans 0,10 mol si Nₐ = 6,02 × 10²³ mol⁻¹ ?",
+  [
+   "6,02 × 10²³",
+   "6,02 × 10²²",
+   "0,602",
+   "6,02 × 10²⁴"
+  ],
+  1,
+  "N = n × Nₐ."
+ ],
+ [
+  "Chimie",
+  "Solutions",
+  "On dissout 0,020 mol dans un volume final de 250 mL. Quelle concentration molaire ?",
+  [
+   "0,80 mol/L",
+   "0,005 mol/L",
+   "0,080 mol/L",
+   "8 mol/L"
+  ],
+  2,
+  "Convertir 250 mL en 0,250 L avant de diviser n par V."
+ ],
+ [
+  "Chimie",
+  "Solutions",
+  "On dilue 10 mL à 0,50 mol/L pour obtenir 100 mL. Quelle concentration finale ?",
+  [
+   "5 mol/L",
+   "0,050 mol/L",
+   "0,005 mol/L",
+   "0,50 mol/L"
+  ],
+  1,
+  "C finale = 0,50 × 10 / 100."
+ ],
+ [
+  "Chimie",
+  "Acides et bases",
+  "Quel est le pH si [H₃O⁺] = 10⁻³ mol/L en solution diluée idéale ?",
+  [
+   "−3",
+   "11",
+   "0,001",
+   "3"
+  ],
+  3,
+  "pH = −log₁₀(10⁻³)."
+ ],
+ [
+  "Chimie",
+  "Acides et bases",
+  "Quel est le pH d’une solution neutre à 25 °C ?",
+  [
+   "14",
+   "0",
+   "7",
+   "1"
+  ],
+  2,
+  "En solution neutre à cette température, les concentrations en H₃O⁺ et OH⁻ sont égales à 10⁻⁷ mol/L."
+ ],
+ [
+  "Chimie",
+  "Acides et bases",
+  "Quelle est la base conjuguée de H₂CO₃ ?",
+  [
+   "H₂O",
+   "H₃O⁺",
+   "CO₃²⁻",
+   "HCO₃⁻"
+  ],
+  3,
+  "On retire un seul proton à l’acide."
+ ],
+ [
+  "Chimie",
+  "Dosage",
+  "20 mL d’un monoacide sont neutralisés par 12 mL de NaOH à 0,10 mol/L. Quel est le titre molaire de l’acide ?",
+  [
+   "0,060 mol/L",
+   "0,167 mol/L",
+   "0,024 mol/L",
+   "0,60 mol/L"
+  ],
+  0,
+  "À l’équivalence, CₐVₐ = CᵦVᵦ pour cette réaction 1 pour 1."
+ ],
+ [
+  "Chimie",
+  "Dosage",
+  "Que représente l’équivalence d’un titrage ?",
+  [
+   "Le pH est toujours égal à 7",
+   "Le solvant disparaît",
+   "Les réactifs sont introduits dans les proportions stœchiométriques",
+   "Les volumes sont égaux"
+  ],
+  2,
+  "Les coefficients de réaction fixent le rapport des quantités à l’équivalence."
+ ],
+ [
+  "Chimie",
+  "Oxydoréduction",
+  "Que fait une espèce qui subit une oxydation ?",
+  [
+   "Elle capte des électrons",
+   "Elle reste inchangée",
+   "Elle cède des électrons",
+   "Elle gagne forcément un proton"
+  ],
+  2,
+  "La perte d’électrons augmente le nombre d’oxydation."
+ ],
+ [
+  "Chimie",
+  "Oxydoréduction",
+  "Combien d’électrons capte Cu²⁺ pour devenir Cu métallique ?",
+  [
+   "1",
+   "3",
+   "2",
+   "0"
+  ],
+  2,
+  "Cu²⁺ + 2 e⁻ → Cu."
+ ],
+ [
+  "Chimie",
+  "Cinétique",
+  "Quel est l’effet d’un catalyseur à température constante ?",
+  [
+   "Il arrête la réaction inverse",
+   "Il accélère l’établissement de l’équilibre",
+   "Il modifie la constante d’équilibre",
+   "Il augmente toujours le rendement final à l’équilibre"
+  ],
+  1,
+  "Il ouvre un chemin réactionnel plus rapide dans les deux sens."
+ ],
+ [
+  "Chimie",
+  "Cinétique",
+  "Pour une réaction d’ordre 1, quelle fraction de réactif reste après trois demi-vies ?",
+  [
+   "1/6",
+   "3/4",
+   "1/3",
+   "1/8"
+  ],
+  3,
+  "À chaque demi-vie, la quantité restante est divisée par deux."
+ ],
+ [
+  "Chimie",
+  "Organique",
+  "À quelle famille appartient CH₃COOH ?",
+  [
+   "Acides carboxyliques",
+   "Alcools",
+   "Esters",
+   "Cétones"
+  ],
+  0,
+  "Le groupe caractéristique est −COOH."
+ ],
+ [
+  "Chimie",
+  "Organique",
+  "Quel produit organique obtient-on par estérification d’un acide carboxylique avec un alcool ?",
+  [
+   "Un alcane",
+   "Un alcyne",
+   "Une amine",
+   "Un ester"
+  ],
+  3,
+  "La réaction forme un ester et de l’eau."
+ ],
+ [
+  "Chimie",
+  "Organique",
+  "Quelle formule brute correspond à l’éthanol ?",
+  [
+   "CH₄O",
+   "C₂H₄O₂",
+   "C₂H₆O",
+   "C₂H₄O"
+  ],
+  2,
+  "CH₃−CH₂−OH contient deux carbones, six hydrogènes et un oxygène."
+ ],
+ [
+  "Chimie",
+  "Stœchiométrie",
+  "Pour 2 H₂ + O₂ → 2 H₂O, on dispose de 3 mol de H₂ et 2 mol de O₂. Quel réactif limite la réaction ?",
+  [
+   "H₂O",
+   "Les deux à égalité",
+   "O₂",
+   "H₂"
+  ],
+  3,
+  "Comparer 3/2 et 2/1. Le plus petit rapport est celui de H₂."
+ ],
+ [
+  "Chimie",
+  "Rendement",
+  "On obtient 12 g au lieu des 15 g théoriques. Quel rendement ?",
+  [
+   "20 %",
+   "3 %",
+   "80 %",
+   "125 %"
+  ],
+  2,
+  "Le rendement vaut 100 × 12 / 15."
+ ],
+ [
+  "Chimie",
+  "Gaz",
+  "À température constante, on divise par deux le volume d’une quantité fixe de gaz parfait. Que devient sa pression ?",
+  [
+   "Elle quadruple",
+   "Elle est divisée par deux",
+   "Elle reste constante",
+   "Elle double"
+  ],
+  3,
+  "Le produit pression × volume reste constant."
+ ],
+ [
+  "Chimie",
+  "Équilibre",
+  "Si le quotient de réaction Q est inférieur à K, dans quel sens évolue spontanément le système ?",
+  [
+   "Aucune évolution",
+   "Impossible à déterminer même avec Q et K",
+   "Vers les réactifs",
+   "Vers les produits"
+  ],
+  3,
+  "Le sens direct fait progresser Q vers K."
+ ],
+ [
+  "Français",
+  "Accord",
+  "Les résultats de cette étude … encourageants.",
+  [
+   "semble",
+   "est",
+   "serait",
+   "sont"
+  ],
+  3,
+  "Le sujet est le pluriel « résultats »."
+ ],
+ [
+  "Français",
+  "Conjugaison",
+  "Il faut que chaque candidat … sa réponse.",
+  [
+   "justifiait",
+   "justifiera",
+   "justifié",
+   "justifie"
+  ],
+  3,
+  "Après « il faut que », on emploie le subjonctif présent."
+ ],
+ [
+  "Français",
+  "Accord",
+  "Les données que nous avons … sont anonymes.",
+  [
+   "recueillies",
+   "recueillis",
+   "recueilli",
+   "recueillie"
+  ],
+  0,
+  "Le COD « que » reprend « données » et précède le participe employé avec avoir."
+ ],
+ [
+  "Français",
+  "Grammaire",
+  "Choisissez la phrase correcte.",
+  [
+   "Les étudiants se sont parlés.",
+   "Les étudiants se sont parlées.",
+   "Les étudiants se sont parlé.",
+   "Les étudiants se sont parler."
+  ],
+  2,
+  "On parle à quelqu’un. Le pronom est complément indirect."
+ ],
+ [
+  "Français",
+  "Orthographe",
+  "Quelle forme est correcte ?",
+  [
+   "diagnostic",
+   "diagnostik",
+   "diagnostiquee",
+   "diagonstic"
+  ],
+  0,
+  "Le nom masculin s’écrit « diagnostic ». Le verbe est « diagnostiquer »."
+ ],
+ [
+  "Français",
+  "Vocabulaire",
+  "Quel terme signifie « qui dure peu de temps » ?",
+  [
+   "Transitoire",
+   "Continu",
+   "Permanent",
+   "Chronique"
+  ],
+  0,
+  "Une situation transitoire est temporaire."
+ ],
+ [
+  "Français",
+  "Vocabulaire",
+  "Quel est l’antonyme de « rare » dans « un événement rare » ?",
+  [
+   "Imprévisible",
+   "Fréquent",
+   "Inhabituel",
+   "Exceptionnel"
+  ],
+  1,
+  "La fréquence s’oppose ici à la rareté."
+ ],
+ [
+  "Français",
+  "Logique",
+  "« Malgré la pluie, le groupe est arrivé. » Quel rapport exprime « malgré » ?",
+  [
+   "Concession",
+   "Conséquence",
+   "But",
+   "Cause"
+  ],
+  0,
+  "L’obstacle annoncé n’empêche pas l’action."
+ ],
+ [
+  "Français",
+  "Logique",
+  "« Les mesures divergent, donc il faut vérifier le calcul. » Que marque « donc » ?",
+  [
+   "Opposition",
+   "Condition",
+   "Exemple",
+   "Conséquence"
+  ],
+  3,
+  "La seconde proposition découle de la première."
+ ],
+ [
+  "Français",
+  "Syntaxe",
+  "Mettez « Le jury publie les résultats » à la voix passive.",
+  [
+   "Le jury est publié par les résultats.",
+   "Les résultats publient le jury.",
+   "Le jury a publié les résultats.",
+   "Les résultats sont publiés par le jury."
+  ],
+  3,
+  "Le COD devient sujet et le temps présent est conservé."
+ ],
+ [
+  "Français",
+  "Conjugaison",
+  "Si je disposais de plus de temps, je … mes calculs.",
+  [
+   "vérifie",
+   "vérifierai",
+   "vérifiais",
+   "vérifierais"
+  ],
+  3,
+  "Avec si + imparfait, la conséquence hypothétique se met au conditionnel présent."
+ ],
+ [
+  "Français",
+  "Compréhension",
+  "« Sur 80 copies, 60 ont été corrigées. » Quelle affirmation est certaine ?",
+  [
+   "60 candidats ont réussi.",
+   "80 copies sont validées.",
+   "20 candidats ont échoué.",
+   "20 copies restent à corriger."
+  ],
+  3,
+  "Le texte précise uniquement l’avancement de la correction."
+ ],
+ [
+  "Français",
+  "Compréhension",
+  "« Le délai moyen diminue, mais certains délais augmentent. » Quelle reformulation est fidèle ?",
+  [
+   "La moyenne augmente.",
+   "Aucun délai ne change.",
+   "Tous les délais baissent.",
+   "La baisse moyenne masque des hausses individuelles."
+  ],
+  3,
+  "Une moyenne décrit le groupe et peut masquer des évolutions opposées."
+ ],
+ [
+  "Français",
+  "Argumentation",
+  "« Il faudrait prolonger les horaires, car la salle est saturée. » Quelle est la thèse ?",
+  [
+   "Fermer la salle",
+   "La salle est saturée",
+   "Prolonger les horaires",
+   "Réduire les horaires"
+  ],
+  2,
+  "La proposition défendue vient avant « car ». La saturation est l’argument."
+ ],
+ [
+  "Français",
+  "Argumentation",
+  "Quel connecteur annonce un exemple ?",
+  [
+   "Ainsi, dans notre classe…",
+   "À condition que…",
+   "Toutefois…",
+   "En revanche…"
+  ],
+  0,
+  "« Ainsi » suivi d’un cas particulier introduit une illustration."
+ ],
+ [
+  "Français",
+  "Précision",
+  "Quelle phrase convient le mieux à un compte rendu factuel ?",
+  [
+   "18 des 30 participants ont répondu.",
+   "Les absents ont certainement oublié.",
+   "Les résultats sont merveilleux.",
+   "Tout le monde semble ravi."
+  ],
+  0,
+  "La première phrase rapporte un décompte vérifiable."
+ ],
+ [
+  "Français",
+  "Grammaire",
+  "Le document … je parle est disponible.",
+  [
+   "où",
+   "dont",
+   "que",
+   "lequel"
+  ],
+  1,
+  "On parle de quelque chose. Le relatif « dont » reprend ce complément."
+ ],
+ [
+  "Français",
+  "Orthographe",
+  "… soient les difficultés, poursuivez votre effort.",
+  [
+   "Quelles que",
+   "Quels que",
+   "Quelque",
+   "Quelques"
+  ],
+  0,
+  "« Quelles » s’accorde avec « difficultés », féminin pluriel."
+ ],
+ [
+  "Français",
+  "Style",
+  "Quelle phrase évite le pléonasme ?",
+  [
+   "Les candidats montent en haut.",
+   "Les candidats entrent dans la salle.",
+   "Les candidats entrent à l’intérieur de la salle.",
+   "Les candidats prévoient à l’avance leur arrivée."
+  ],
+  1,
+  "Le verbe « entrer » contient déjà l’idée d’aller à l’intérieur."
+ ],
+ [
+  "Français",
+  "Résumé",
+  "« La bibliothèque ouvre plus tôt pour que les étudiants puissent réviser avant les cours. » Quel résumé préserve le but ?",
+  [
+   "La bibliothèque ferme pour travaux.",
+   "Les étudiants renoncent à réviser.",
+   "Les cours commencent plus tôt.",
+   "Une ouverture anticipée facilite les révisions avant les cours."
+  ],
+  3,
+  "Le résumé conserve la décision et son objectif."
+ ]
+];
+const written=[
+['SVT','Analyse de données','Pour un même antigène, les concentrations en anticorps aux jours 0, 7 et 14 sont de 0, 2 et 10 unités lors du premier contact, puis de 3, 32 et 80 lors du second. Comparez les valeurs au jour 7 et proposez une explication.','À J7, on mesure 32 contre 2 unités, soit 16 fois plus. Les valeurs initiales diffèrent aussi. Les hausses de 29 et 2 unités sont compatibles avec une réponse secondaire plus rapide liée aux lymphocytes mémoires.'],
+['SVT','Génétique et raisonnement','Deux parents sans symptômes ont un enfant atteint d’un caractère autosomique récessif à pénétrance complète. Sans mutation nouvelle, déterminez les génotypes parentaux et le risque pour le prochain enfant.','L’enfant aa reçoit un allèle a de chaque parent. Les parents sont donc Aa. Le croisement donne AA, Aa, aA, aa en proportions égales. À chaque naissance le risque est de 25 %.'],
+['Chimie','Calcul en plusieurs étapes','On dissout 5,85 g de NaCl (58,5 g/mol) pour obtenir 500 mL de solution. Calculez la concentration puis le volume à prélever pour préparer 100 mL à 0,040 mol/L.','n = 5,85 / 58,5 = 0,10 mol. C = 0,10 / 0,500 = 0,20 mol/L. V = 0,040 × 100 / 0,20 = 20 mL. Compléter à 100 mL.'],
+['Chimie','Interprétation d’un dosage','Trois dosages de 10,0 mL du même monoacide par NaOH à 0,100 mol/L donnent 11,9, 12,1 et 16,0 mL. Identifiez la mesure à contrôler et estimez le titre avec les deux valeurs proches.','Il faut vérifier la troisième mesure et répéter le dosage avant toute exclusion définitive. La moyenne des deux premières est 12,0 mL. Estimation provisoire de C = 0,100 × 12,0 / 10,0 = 0,120 mol/L.'],
+['Français','Synthèse','Résumez en 15 mots maximum. « Le centre a prolongé ses horaires en juin pour accueillir les élèves après leurs cours. Malgré cette mesure, les places restent insuffisantes en soirée. »','Exemple • Malgré les horaires élargis en juin, les élèves manquent encore de places le soir.'],
+['Français','Rédaction argumentée','En 150 à 200 mots, discutez cette proposition. Le travail de groupe est-il indispensable pour réussir un concours ?','Exemple de rédaction • Préparer un concours en groupe aide à progresser, mais on peut aussi réussir en travaillant seul. L’essentiel est de savoir repérer ses erreurs et de les corriger régulièrement.<br><br>En groupe, chacun peut expliquer sa méthode et la confronter à celle des autres. Par exemple, un élève qui réussit un exercice de dosage sans comprendre la conversion des volumes devra préciser son raisonnement devant ses camarades. Leurs questions lui permettront de découvrir une difficulté qu’il avait négligée.<br><br>Cependant, la présence de camarades peut donner une impression trompeuse de maîtrise. Comprendre une solution proposée par un ami ne garantit pas que l’on saura la retrouver seul. Une épreuve individuelle chronométrée permet alors de mesurer ses progrès et de mieux répartir son temps entre les questions.<br><br>Je privilégierais donc une préparation individuelle suivie de séances collectives consacrées aux erreurs les plus fréquentes. Un candidat qui étudie seul peut obtenir un résultat comparable en tenant un carnet de ses erreurs et en refaisant les exercices quelques jours plus tard.']
+];
+let app=document.getElementById('app'),ids=[],ans=[],i=0,timer,end,active=false,historyList=[],errors=[];
+try{[historyList,errors]=JSON.parse(localStorage.getItem('medDJ1'))||[[],[]]}catch{}
+function save(){try{localStorage.setItem('medDJ1',JSON.stringify([historyList,errors]))}catch{}}
+function home(){
+ if(active&&!confirm('Quitter la série sans la noter ?'))return;
+ active=false;clearInterval(timer);
+ app.innerHTML=`<section><small>DJIBOUTI  /  CONCOURS D’ENTRÉE</small><h1>Préparez votre entrée<br>en médecine</h1>60 QCM expliqués · 6 exercices écrits</section>
+ <article><h2>Composer une série</h2><label>Matière<select id="mat"><option>Toutes</option><option>SVT</option><option>Chimie</option><option>Français</option></select></label>
+ <label>Longueur<select id="size"><option value="10">10 questions</option><option value="20">20 questions</option><option value="40">40 questions en série mixte</option><option value="60">Toutes les questions disponibles</option></select></label>
+ <label><input id="timed" type="checkbox"> Chronomètre · 3 minutes par question</label>
+ <p><small>Une seule réponse par question. Correction en fin de série. Une matière seule contient 20 questions maximum.</small></p>
+ <div class="row"><button class="primary" onclick="start(false)">Commencer →</button><button onclick="start(true)" ${errors.length?'':'disabled'}>Mes erreurs (${errors.length})</button></div></article>
+ <article><h2>Exercices écrits</h2><p>Rédigez votre réponse puis comparez-la au corrigé.</p><div class="grid">${written.map(([m,t],j)=>`<button onclick="writeTask(${j})"><small>${m}</small><br>${t}</button>`).join('')}</div></article>
+ <article><h2>Sujets et corrigés</h2><p>Consultez les explications sans lancer le chronomètre.</p><div class="grid">${['SVT','Chimie','Français'].map(m=>`<button onclick="study(this.textContent)">${m}</button>`).join('')}</div></article><article><h2>Derniers résultats</h2>${historyList.map(x=>'<p>'+x+'</p>').join('')||'Aucune série terminée.'}<p><small>Historique local si le navigateur le permet.</small></p><button onclick="resetAll()">Effacer ma progression</button></article>`;
+ document.querySelector('#size').onchange=e=>{if(e.target.value==='40')document.querySelector('#mat').value='Toutes'};
+ document.querySelector('#mat').onchange=e=>{let s=document.querySelector('#size');if(e.target.value!=='Toutes'&&s.value==='40')s.value='20';s.options[2].disabled=e.target.value!=='Toutes'};
+ scrollTo(0,0)}
+function study(m){
+app.innerHTML='<h1>'+m+'</h1>'+bank.filter(x=>x[0]===m).map(([_,t,q,o,k,e],j)=>`<article><small>QCM ${j+1} · ${t}</small><h3>${q}</h3><ol type="A">${o.map(v=>'<li>'+v+'</li>').join('')}</ol><details><summary>Voir le corrigé</summary><p><b>${'ABCD'[k]}. ${o[k]}</b></p>${e}</details></article>`).join('')+written.map(([a,t],j)=>a===m?`<p><button onclick="writeTask(${j})">${t} · Sujet et corrigé</button></p>`:'').join('')+'<button onclick="home()">Accueil</button>';scrollTo(0,0)}
+function resetAll(){if(confirm('Effacer les résultats et les erreurs enregistrés ?')){historyList=[];errors=[];save();home()}}
+function writeTask(j){let [m,t,q,e]=written[j];app.innerHTML=`<article><small>${m} · Autocorrection</small><h2>${t}</h2><p>${q}</p><textarea rows="7" placeholder="Votre réponse" aria-label="Votre réponse"></textarea><small id="count">0 mot</small><details><summary>Voir le corrigé indicatif</summary><p>${e}</p></details></article><button onclick="home()">Retour</button>`;document.querySelector('textarea').oninput=e=>document.querySelector('#count').textContent=(e.target.value.match(/\S+/g)||[]).length+' mots';scrollTo(0,0)}
+function start(retry){
+ let m=document.querySelector('#mat').value,n=+document.querySelector('#size').value;
+ ids=retry?[...errors]:bank.map((q,j)=>j).filter(j=>m==='Toutes'||bank[j][0]===m);
+ for(let j=ids.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[ids[j],ids[k]]=[ids[k],ids[j]]}
+ if(!retry)ids=ids.slice(0,n);
+ ans=ids.map(()=>-1);i=0;active=true;end=document.querySelector('#timed').checked?Date.now()+ids.length*180000:0;show();if(end)timer=setInterval(tick,500)}
+function tick(){if(!active||!end)return;let s=Math.ceil((end-Date.now())/1000);if(s<=0){finish();return}document.getElementById('clock').textContent=Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'}
+function show(){let [m,t,q,o]=bank[ids[i]];app.innerHTML=`<article><div class="row"><small>${m} / ${t}</small><b id="clock"></b></div><progress max="${ids.length}" value="${i+1}"></progress><small>Question ${i+1} sur ${ids.length}</small><h2>${q}</h2>${o.map((v,k)=>`<button class="opt ${ans[i]===k?'on':''}" aria-pressed="${ans[i]===k}" onclick="ans[i]=${k};show()">${'ABCD'[k]}. &nbsp;${v}</button>`).join('')}<p class="row"><button ${i?'':'disabled'} onclick="i--;show()">Précédente</button><button class="primary" onclick="${i+1<ids.length?'i++;show()':'submitSeries()'}">${i+1<ids.length?'Suivante':'Terminer'}</button></p><small>${ans.filter(v=>v>=0).length} réponse(s) enregistrée(s) pour cette série</small></article>`;tick();scrollTo(0,0)}
+function submitSeries(){let missing=ans.filter(x=>x<0).length;if(!missing||confirm(missing+' sans réponse. Terminer ?'))finish()}
+function finish(){if(!active)return;active=false;clearInterval(timer);let score=0,review=ids.map((id,j)=>{let [m,t,q,o,k,e]=bank[id],ok=ans[j]===k;errors=errors.filter(x=>x!==id);if(ok)score++;else errors.push(id);return `<article><small>${m} / ${t}</small><h3>${j+1}. ${q}</h3><b class="${ok?'good':'bad'}">${ok?'Correct':'Votre réponse • '+(o[ans[j]]||'Sans réponse')}</b><p>Solution • ${o[k]}</p>${e}</article>`}).join('');
+ let note=(20*score/ids.length).toLocaleString('fr',{maximumFractionDigits:2});historyList.unshift(new Date().toLocaleDateString('fr')+' · '+[...new Set(ids.map(id=>bank[id][0]))].join(' / ')+' · '+score+'/'+ids.length+' · '+note+'/20');historyList=historyList.slice(0,10);save();app.innerHTML=`<section><small>VOTRE NOTE</small><h1>${note} / 20</h1>${score} bonnes réponses sur ${ids.length}</section><button onclick="home()">Retour à l’accueil</button>${review}`;scrollTo(0,0)}
+home()
+</script></html>
